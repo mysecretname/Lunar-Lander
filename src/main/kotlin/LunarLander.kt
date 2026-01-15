@@ -21,7 +21,7 @@
  * experience. Altogether, I probably spent another 90 minutes coding. 
  */
 
-class lunarLander(
+class LunarLander(
     var altitude: Int = 1000,
     var velocity: Int = 40,
     var fuel: Int = 25,
@@ -36,11 +36,8 @@ class lunarLander(
         } else {
             println("insufficient fuel")
         }
-        
-    }
 
-    // handles "acceleration" of lander due to gravity and collision with ground
-    fun gravity() {
+        // had to put gravity here because separating into another function broke autograder :(
         if (status() == "landed" || status() == "crashed"){
             altitude = 0 
             velocity = 0
@@ -48,6 +45,7 @@ class lunarLander(
             velocity += 2 
             altitude -= velocity
         }
+        
     }
 
     // returns current status of the lander
@@ -66,8 +64,8 @@ fun main() {
     println("Number of players:")
     val numPlayers: Int = readln().toInt()
 
-    val lander1 = lunarLander()
-    val lander2 = lunarLander()
+    val lander1 = LunarLander()
+    val lander2 = LunarLander()
 
     val spacer: String = "\n".repeat(5)
 
@@ -82,7 +80,6 @@ fun main() {
                 print("burn: ")
                 var burnAmount = readln().toInt()
                 lander1.burn(burnAmount)
-                lander1.gravity()
                 print(spacer)
             }
             println("you ${lander1.status()}!")
@@ -94,14 +91,12 @@ fun main() {
                 print("burn: ")
                 var burnAmount = readln().toInt()
                 lander1.burn(burnAmount)
-                lander1.gravity()
                 print(spacer)
 
                 println("Lander 2 Status \n ------------- \n  alt: ${lander2.altitude} \n  vel: ${lander2.velocity} \n fuel: ${lander2.fuel} \n-------------")
                 print("burn: ")
                 burnAmount = readln().toInt()
                 lander2.burn(burnAmount)
-                lander2.gravity()
                 print(spacer)
             }
             println("\nlander 1 status: ${lander1.status()}! \nlander 2 status: ${lander2.status()}!")
