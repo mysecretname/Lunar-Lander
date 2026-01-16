@@ -85,7 +85,7 @@ fun main() {
             println("you ${lander1.status()}!")
         }
         2 -> {
-            while(!((lander1.status() == "crashed" || lander2.status() == "crashed") || (lander1.status() == "landed" && lander2.status() == "landed"))) {
+            while(!((lander1.status() == "crashed" || lander2.status() == "crashed") || (lander1.status() == "landed" || lander2.status() == "landed"))) {
 
                 println("Lander 1 Status \n ------------- \n  alt: ${lander1.altitude} \n  vel: ${lander1.velocity} \n fuel: ${lander1.fuel} \n-------------")
                 print("burn: ")
